@@ -2,6 +2,7 @@ import importlib.util
 import json
 import os
 import subprocess
+import struct
 import sys
 import tempfile
 import threading
@@ -44,6 +45,32 @@ class StageThreeChecks(unittest.TestCase):
             current = dependencies[0]
         self.assertEqual(len(seen), 400)
         self.assertEqual(seen, set(graph))
+
+    def test_generated_large_repository_can_be_read(self):
+        result = subprocess.run([sys.executable, str(ROOT / "python/large_repository.py")],
+                                capture_output=True, text=True, check=True)
+        self.graph.write_text(result.stdout, encoding="utf-8")
+        graph = stage3.read_test_graph(self.config, "graph.json", "A")
+        self.assertEqual(len(graph), 1200)
+        seen = set()
+        current = "A"
+        while True:
+            self.assertNotIn(current, seen)
+            seen.add(current)
+            children = graph[current]
+            self.assertLessEqual(len(children), 1)
+            if not children:
+                break
+            current = children[0]
+        self.assertEqual(len(seen), len(graph))
+
+    def test_diamond_reference_is_a_real_png(self):
+        image = (ROOT / "examples/test-diamond/graph.png").read_bytes()
+        self.assertEqual(image[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(image[12:16], b"IHDR")
+        width, height = struct.unpack(">II", image[16:24])
+        self.assertGreater(width, 0)
+        self.assertGreater(height, 0)
 
     def test_rejects_invalid_graphs(self):
         for data in ('{"A": ["b"]}', '{"A": "B"}', '{"B": []}', '{"A": [], "A": []}', '{not json}'):

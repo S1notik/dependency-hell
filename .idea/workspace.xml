@@ -5,14 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="48b1ba9a-d979-4c06-838a-377989703fda" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/checks/test_stage3.py" beforeDir="false" afterPath="$PROJECT_DIR$/checks/test_stage3.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/csharp/stage3/VersionResolver.cs" beforeDir="false" afterPath="$PROJECT_DIR$/csharp/stage3/VersionResolver.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/go/stage2/stage3.go" beforeDir="false" afterPath="$PROJECT_DIR$/go/stage2/stage3.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/go/stage2/stage3_test.go" beforeDir="false" afterPath="$PROJECT_DIR$/go/stage2/stage3_test.go" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/javascript/tree-service.js" beforeDir="false" afterPath="$PROJECT_DIR$/javascript/tree-service.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/kotlin/MermaidRenderer.kt" beforeDir="false" afterPath="$PROJECT_DIR$/kotlin/MermaidRenderer.kt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/rust/stage3/main.rs" beforeDir="false" afterPath="$PROJECT_DIR$/rust/stage3/main.rs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

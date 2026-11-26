@@ -25,6 +25,7 @@ class MermaidRenderer : MermaidFormatter {
         }
 
         val keys = LinkedHashMap<String, String>()
+        val identifiers = node_identifiers()
         for ((index, name) in nodes.withIndex()) {
             if (name.isEmpty()) {
                 throw IllegalArgumentException("Некорректная или повторная вершина")
@@ -32,7 +33,7 @@ class MermaidRenderer : MermaidFormatter {
             if (keys.containsKey(name)) {
                 throw IllegalArgumentException("Некорректная или повторная вершина")
             }
-            keys[name] = "n$index"
+            keys[name] = identifiers.make_id(index)
         }
 
         val result = StringBuilder()
@@ -95,4 +96,8 @@ class MermaidRenderer : MermaidFormatter {
             else -> c.toString()
         })
     }
+}
+
+class node_identifiers {
+    fun make_id(index: Int): String = "n$index"
 }
